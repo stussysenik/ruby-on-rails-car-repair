@@ -1,0 +1,20 @@
+<header class="page-header">
+  <h1>Activity<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">Your saved cars and verdicts, stored locally in your browser.</p>
+</header>
+
+<% if @cars.any? %>
+  <div class="feed">
+    <% @cars.each do |car| %>
+      <%= link_to car_path(car.id), style: "text-decoration:none;color:inherit;" do %>
+        <%= render "cars/card", car: car %>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">⌛</div>
+    <p>No activity yet.</p>
+    <p class="text-sm clr-tertify">Save cars to your garage to see them here.</p>
+  </div>
+<% end %>

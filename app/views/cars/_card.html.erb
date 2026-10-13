@@ -1,0 +1,39 @@
+<%
+  car = local_assigns[:car]
+  currency = local_assigns.fetch(:currency, "CZK")
+  deal = deal_badge(car)
+  badge = market_badge(car)
+  urgency = urgency_tag(car)
+%>
+<article class="card">
+  <div class="card__media" style="<%= car_card_image(car) %>">
+    <div class="card__score"><%= score_ring(car.longevity_score) %></div>
+  </div>
+  <div class="card__body">
+    <div class="card__title"><%= car.make %> <%= car.model %></div>
+    <div class="card__meta">
+      <span><%= car.year %></span>
+      <span><%= fmt(car.mileage_km) %> km</span>
+      <span><%= car.transmission %></span>
+      <span><%= car.fuel %></span>
+    </div>
+    <div class="card__price"><%= price_with_currency(car, currency) %></div>
+    <div class="card__tags">
+      <span class="tag <%= deal[:badge_class] %>"><%= deal[:label] %></span>
+      <span class="badge <%= badge[:cls] %>"><%= badge[:label] %></span>
+      <% if car.timeless? %>
+        <span class="tag tag--timeless">★ Timeless</span>
+      <% end %>
+      <% if urgency %>
+        <span class="tag <%= urgency[:cls] %>"><%= urgency[:part] %> @ <%= fmt(urgency[:trigger_km]) %></span>
+      <% end %>
+      <button type="button"
+              class="tag tag--verdict"
+              data-controller="garage"
+              data-garage-car-id-value="<%= car.id %>"
+              data-action="garage#toggle"
+              data-garage-target="icon"
+              aria-label="Save to garage">☆</button>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,43 @@
+<div class="toolbar">
+  <%= form_with url: cars_path, method: :get, local: true do |f| %>
+    <input type="search" name="q" value="<%= @query %>" placeholder="Search make, model, engine, location…" style="flex:1; min-width:200px;">
+
+    <select name="sort" onchange="this.form.submit()">
+      <% { "deal" => "Best deal", "longevity" => "Longevity", "price" => "Price", "value" => "Value",
+           "mileage" => "Mileage", "year" => "Year", "repair" => "Repair cost",
+           "newest" => "Newest", "distance" => "Distance", "simplicity" => "Simplicity" }.each do |k, label| %>
+        <option value="<%= k %>" <%= "selected" if @sort == k %>><%= label %></option>
+      <% end %>
+    </select>
+
+    <select name="dir" onchange="this.form.submit()">
+      <option value="asc" <%= "selected" if @dir == "asc" %>><%= @sort == "price" || @sort == "mileage" ? "Low first" : "Best first" %></option>
+      <option value="desc" <%= "selected" if @dir == "desc" %>><%= @sort == "price" || @sort == "mileage" ? "High first" : "Worst first" %></option>
+    </select>
+
+    <select name="make" onchange="this.form.submit()">
+      <option value="">All makes</option>
+      <% @facets.makes.each do |m| %>
+        <option value="<%= m %>" <%= "selected" if params[:make] == m %>><%= m %></option>
+      <% end %>
+    </select>
+
+    <label class="text-sm clr-secondary" style="display:flex;align-items:center;gap:0.3rem;">
+      <input type="checkbox" name="timeless" value="true" <%= "checked" if params[:timeless] == "true" %> onchange="this.form.submit()"> Timeless only
+    </label>
+
+    <%= f.submit "Apply", class: "btn btn--sm btn--primary" %>
+    <%= link_to "Reset", cars_path, class: "btn btn--sm btn--ghost" %>
+  <% end %>
+</div>
+
+<% if @presets %>
+  <div class="presets">
+    <% @presets.each do |p| %>
+      <%= link_to p[:label], cars_path(preset: p[:id], q: @query, sort: @sort, dir: @dir),
+          class: "preset #{@preset == p[:id] ? 'active' : ''}" %>
+    <% end %>
+    <%= link_to "★ Saved", cars_path(preset: "saved", sort: @sort, dir: @dir),
+        class: "preset #{@preset == 'saved' ? 'active' : ''}" %>
+  </div>
+<% end %>

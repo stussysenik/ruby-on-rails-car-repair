@@ -1,0 +1,21 @@
+<section class="chapter">
+  <h1>Methodology</h1>
+  <p class="lead mt-3 text-lg">Timeless ranks used cars by what they will cost to keep alive to 200,000 km. Every number is a deterministic function of the data — no black boxes, no machine-learning drift.</p>
+
+  <h2 class="chapter__title mt-8">Total cost of ownership</h2>
+  <p class="text-base clr-secondary">TCO = purchase price + the sum of every documented common failure whose trigger mileage falls between the car's current mileage and 200,000 km. Failures are projected year-by-year from the owner's configurable annual kilometre default (15,000 km/yr).</p>
+
+  <h2 class="chapter__title mt-8">Longevity score</h2>
+  <p class="text-base clr-secondary">A 0–100 index combining the reliability of the powertrain family, the cost and frequency of its common failures, and the engineering simplicity of the vehicle. Higher is longer-lived.</p>
+
+  <h2 class="chapter__title mt-8">Deal rating</h2>
+  <p class="text-base clr-secondary">Each car is classified by a deterministic rule chain: a <strong>snipe</strong> is ≥5% under market with ≥80 longevity; <strong>bulletproof</strong> is ≥88 longevity; <strong>fewest parts</strong> is naturally aspirated with a lifetime timing chain; <strong>low upkeep</strong> is under 9,500 Kč/yr running cost; <strong>under market</strong> is pricing below its benchmark.</p>
+
+  <h2 class="chapter__title mt-8">Market benchmark</h2>
+  <p class="text-base clr-secondary">A per-listing benchmark derived from the materialised average price for its make/model/year group. It represents a stable market context, not a live scrape.</p>
+
+  <h2 class="chapter__title mt-8">Atomic properties</h2>
+  <p class="text-base clr-secondary">Engine family, timing mechanism, induction, drivetrain and transmission are each derived deterministically from the make, model, trim and timeless notes — the mechanical facts that decide how a car ages.</p>
+
+  <p class="text-sm font-mono clr-tertiary mt-8">Questions? <%= link_to "Read the FAQ", faq_path, class: "font-semibold" %>.</p>
+</section>

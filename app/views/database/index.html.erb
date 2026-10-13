@@ -1,0 +1,43 @@
+<header class="page-header">
+  <h1>Database<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">The vehicle encyclopedia — documented common failures per model family. <%= @total_cars %> listings, <%= @total_models %> models, <%= @total_repairs %> repair items.</p>
+</header>
+
+<div class="toolbar">
+  <%= form_with url: database_path, method: :get, local: true do |f| %>
+    <input type="search" name="q" value="<%= params[:q] %>" placeholder="Search models…" style="flex:1; min-width:200px;">
+    <select name="make" onchange="this.form.submit()">
+      <option value="">All makes</option>
+      <% @makes.each do |m| %>
+        <option value="<%= m %>" <%= "selected" if params[:make] == m %>><%= m %></option>
+      <% end %>
+    </select>
+    <%= f.submit "Search", class: "btn btn--sm btn--primary" %>
+  <% end %>
+</div>
+
+<% if @models.any? %>
+  <div class="feed">
+    <% @models.each do |model| %>
+      <div class="surface">
+        <h3 style="margin-bottom:0.3rem;"><%= model.make %> <%= model.model %></h3>
+        <div class="text-sm clr-secondary mb-2">
+          <%= model.generation %> · <%= model.year_start %><%= model.year_end ? "–#{model.year_end}" : "–present" %>
+          <%= "· #{model.country_of_origin}" if model.country_of_origin %>
+        </div>
+        <% issues = model.known_issues_list %>
+        <% if issues.any? %>
+          <ul style="margin:0;padding-left:1.1rem;font-size:var(--font-size-sm);">
+            <% issues.first(5).each do |iss| %>
+              <li><strong><%= iss["part"] %></strong> <span class="clr-tertiary">(<%= iss["category"] %>, <%= fmt(iss["trigger_km"]) %> km, <%= fmt(iss["cost_czk"]) %> Kč)</span></li>
+            <% end %>
+          </ul>
+        <% else %>
+          <p class="text-sm clr-tertiary">No documented issues seeded.</p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state"><p>No models match.</p></div>
+<% end %>

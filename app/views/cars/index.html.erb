@@ -1,0 +1,23 @@
+<header class="page-header">
+  <h1>Feed<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">Deterministic 200k km repair intelligence across <%= @total %> curated listings. Every longevity score, failure timeline, and deal rating is reproducible.</p>
+</header>
+
+<%= render "toolbar" %>
+
+<% if @cars.any? %>
+  <div class="feed">
+    <% @cars.each do |car| %>
+      <%= link_to car_path(car.id), style: "text-decoration:none;color:inherit;" do %>
+        <%= render "cars/card", car: car %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render "pagination" %>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">∅</div>
+    <p>No cars match these filters.</p>
+    <p class="text-sm clr-tertiary">Try clearing the search or switching preset.</p>
+  </div>
+<% end %>

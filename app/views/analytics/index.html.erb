@@ -1,0 +1,67 @@
+<header class="page-header">
+  <h1>Analytics<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">Statistical analysis computed directly on the SQLite catalog — percentiles, distributions, and longevity rankings.</p>
+</header>
+
+<div class="analytics__grid">
+  <div class="analytics__stat"><span class="analytics__stat-value"><%= @total_cars %></span><span class="analytics__stat-label">Total listings</span></div>
+  <div class="analytics__stat"><span class="analytics__stat-value"><%= @total_models %></span><span class="analytics__stat-label">Models documented</span></div>
+  <div class="analytics__stat"><span class="analytics__stat-value"><%= fmt(@avg_price) %> Kč</span><span class="analytics__stat-label">Avg price</span></div>
+  <div class="analytics__stat"><span class="analytics__stat-value"><%= @avg_longevity %></span><span class="analytics__stat-label">Avg longevity</span></div>
+</div>
+
+<div class="analytics__section">
+  <h2 class="analytics__section-title">Price percentiles</h2>
+  <div class="analytics__grid">
+    <% @percentiles.each do |k, v| %>
+      <div class="analytics__stat"><span class="analytics__stat-value"><%= fmt(v) %></span><span class="analytics__stat-label"><%= k.to_s.upcase %> Kč</span></div>
+    <% end %>
+  </div>
+</div>
+
+<div class="analytics__section">
+  <h2 class="analytics__section-title">Longevity by make</h2>
+  <div style="overflow-x:auto;">
+    <table class="projection">
+      <thead><tr><th>Make</th><th class="num">Avg longevity</th></tr></thead>
+      <tbody>
+        <% @longevity_by_make.each do |make, score| %>
+          <tr><td><%= make %></td><td class="num"><%= score %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:1.5rem;">
+  <div class="analytics__section">
+    <h2 class="analytics__section-title">Fuel distribution</h2>
+    <table class="projection">
+      <tbody>
+        <% @fuel_distribution.each do |fuel, count| %>
+          <tr><td><%= fuel %></td><td class="num"><%= count %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="analytics__section">
+    <h2 class="analytics__section-title">Transmission</h2>
+    <table class="projection">
+      <tbody>
+        <% @transmission_distribution.each do |t, count| %>
+          <tr><td><%= t %></td><td class="num"><%= count %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+  <div class="analytics__section">
+    <h2 class="analytics__section-title">By year</h2>
+    <table class="projection">
+      <tbody>
+        <% @year_distribution.each do |year, count| %>
+          <tr><td><%= year %></td><td class="num"><%= count %></td></tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+</div>

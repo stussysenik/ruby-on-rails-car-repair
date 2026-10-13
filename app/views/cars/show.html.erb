@@ -1,0 +1,121 @@
+<% badge = market_badge(@car) %>
+
+<header class="page-header">
+  <div style="display:flex;gap:0.6rem;align-items:center;flex-wrap:wrap;">
+    <span class="tag <%= @deal[:badge_class] %>"><%= @deal[:label] %></span>
+    <span class="badge <%= badge[:cls] %>"><%= badge[:label] %></span>
+    <% if @car.timeless? %><span class="tag tag--timeless">★ Timeless</span><% end %>
+  </div>
+  <h1 style="margin-top:0.5rem;"><%= @car.make %> <%= @car.model %></h1>
+  <p class="page-header__lead"><%= @car.trim %></p>
+</header>
+
+<div class="detail">
+  <div>
+    <div class="detail__media" style="<%= car_card_image(@car) %>"></div>
+
+    <% if @urgency %>
+      <div class="surface" style="margin-top:1rem;border-left:3px solid var(--warning);">
+        <strong>Next service:</strong> <%= @urgency[:part] %> at <%= fmt(@urgency[:trigger_km]) %> km
+        (<%= fmt([@urgency[:trigger_km] - @car.mileage_km, 0].max) %> km away)
+      </div>
+    <% end %>
+  </div>
+
+  <div>
+    <div class="surface">
+      <div style="display:flex;justify-content:space-between;align-items:baseline;">
+        <div>
+          <div class="text-sm clr-secondary">Price</div>
+          <div style="font-size:var(--font-size-2xl);font-weight:800;"><%= fmt(@car.price_czk) %> Kč</div>
+        </div>
+        <div data-controller="garage" data-garage-car-id-value="<%= @car.id %>">
+          <button type="button" class="btn" data-action="garage#toggle">
+            <span data-garage-target="icon">☆</span> Save
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="detail__section">
+      <h2>Vehicle</h2>
+      <dl class="spec-grid">
+        <div class="spec-row"><dt>Year</dt><dd><%= @car.year %></dd></div>
+        <div class="spec-row"><dt>Mileage</dt><dd><%= fmt(@car.mileage_km) %> km</dd></div>
+        <div class="spec-row"><dt>Fuel</dt><dd><%= @car.fuel %></dd></div>
+        <div class="spec-row"><dt>Transmission</dt><dd><%= @car.transmission %></dd></div>
+        <div class="spec-row"><dt>Body</dt><dd><%= @car.body_type || "—" %></dd></div>
+        <div class="spec-row"><dt>Color</dt><dd><%= @car.exterior_color || "—" %></dd></div>
+        <div class="spec-row"><dt>Longevity</dt><dd><%= score_ring(@car.longevity_score) %></dd></div>
+        <div class="spec-row"><dt>Avg annual repair</dt><dd><%= fmt(@car.avg_annual_repair_czk) %> Kč</dd></div>
+      </dl>
+    </div>
+
+    <div class="detail__section">
+      <h2>Atomic properties</h2>
+      <dl class="spec-grid">
+        <div class="spec-row"><dt>Engine</dt><dd><%= @atomic.engine %></dd></div>
+        <div class="spec-row"><dt>Timing</dt><dd><%= @atomic.timing %></dd></div>
+        <div class="spec-row"><dt>Induction</dt><dd><%= @atomic.induction %></dd></div>
+        <div class="spec-row"><dt>Drivetrain</dt><dd><%= @atomic.drivetrain %></dd></div>
+        <div class="spec-row"><dt>Transmission</dt><dd><%= @atomic.transmission_spec %></dd></div>
+        <div class="spec-row"><dt>DIY score</dt><dd><%= @atomic.diy_score %>/10</dd></div>
+        <div class="spec-row"><dt>Simplicity</dt><dd><%= @atomic.simplicity_score %>/10</dd></div>
+        <div class="spec-row"><dt>Fewest parts</dt><dd><%= @atomic.is_fewest_parts ? "Yes" : "No" %></dd></div>
+      </dl>
+    </div>
+  </div>
+</div>
+
+<div class="detail__section">
+  <h2>Cost projection to 200,000 km</h2>
+  <p class="text-sm clr-secondary">
+    <%= fmt(@projection.km_remaining) %> km remaining · <%= @projection.years_to_target %> years at 15,000 km/yr ·
+    <strong><%= fmt(@projection.total_remaining_czk) %> Kč</strong> expected repairs
+  </p>
+
+  <% if @projection.schedule.any? %>
+    <div style="overflow-x:auto;">
+    <table class="projection">
+      <thead>
+        <tr><th>Year</th><th>Part</th><th>Category</th><th>Trigger</th><th class="num">Cost (Kč)</th><th>Trend</th><th>Labour</th><th>Source</th></tr>
+      </thead>
+      <tbody>
+        <% @projection.schedule.each do |s| %>
+          <tr>
+            <td><%= s.year %></td>
+            <td><%= s.part %></td>
+            <td><%= s.category %></td>
+            <td><%= fmt(s.trigger_km) %> km</td>
+            <td class="num"><%= fmt(s.cost_czk) %></td>
+            <td><%= s.cost_trend || "—" %></td>
+            <td><%= s.labor_hours ? "#{s.labor_hours} h" : "—" %></td>
+            <td><%= s.difficulty %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+    </div>
+  <% else %>
+    <div class="surface clr-secondary text-sm">No further documented failures before 200,000 km.</div>
+  <% end %>
+</div>
+
+<% if @similar.any? %>
+  <div class="detail__section">
+    <h2>Similar vehicles</h2>
+    <div class="feed">
+      <% @similar.each do |s| %>
+        <%= link_to car_path(s.car.id), style: "text-decoration:none;color:inherit;" do %>
+          <%= render "cars/card", car: s.car %>
+        <% end %>
+      <% end %>
+    </div>
+  </div>
+<% end %>
+
+<div class="surface" style="margin-top:2rem;text-align:center;">
+  <h3 style="margin-bottom:0.3rem;">Want the full buyer report?</h3>
+  <p class="clr-secondary text-sm">Failure timeline, market positioning, and TCO scenarios for <%= @car.make %> <%= @car.model %>.</p>
+  <span class="btn btn--primary btn--sm" style="margin-top:0.5rem;cursor:default;">Coming soon</span>
+</div>

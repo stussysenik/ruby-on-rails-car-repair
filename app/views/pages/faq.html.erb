@@ -1,0 +1,23 @@
+<section class="chapter">
+  <h1>FAQ</h1>
+  <p class="lead mt-3 text-lg">Frequently asked questions about how Timeless values a car.</p>
+
+  <div class="flex flex-col gap-4 mt-6" style="display:flex;flex-direction:column;gap:1rem;">
+    <% [
+      ["Where does the data come from?", "A curated inventory of Prague-area used-car listings, enriched with documented common failures for each vehicle."],
+      ["How is the longevity score calculated?", "It is a deterministic index (0–100) over the powertrain family's reliability, the cost and frequency of common failures, and the engineering simplicity of the car. It is reproducible — the same car always yields the same score."],
+      ["What does TCO mean?", "Total cost of ownership to 200,000 km: the purchase price plus the sum of all documented common failures expected before that mileage. The projection is year-by-year and respects your annual kilometre setting."],
+      ["Is the market price live?", "No. The market benchmark is a deterministic value derived from each make/model/year group average to give stable price-vs-market context without live scraping."],
+      ["What is a 'snipe' deal?", "A car priced at least 5% below its market benchmark with a longevity score of 80 or above — the intersection of underpriced and long-lived."],
+      ["Why 'fewest parts'?", "Naturally aspirated engines with a lifetime timing chain have the fewest high-cost failure modes — no turbo, no belt-driven timing. They tend to be the cheapest to keep alive."],
+      ["Can I save cars to compare?", "Yes. Click the ☆ pick button on any listing. Picks are stored locally in your browser and power the Saved preset on the feed."],
+    ].each do |q, a| %>
+      <div class="surface surface--callout">
+        <h3 class="font-bold text-lg mb-2"><%= q %></h3>
+        <p class="text-base clr-secondary" style="line-height:1.6;"><%= a %></p>
+      </div>
+    <% end %>
+  </div>
+
+  <p class="text-sm font-mono clr-tertiary mt-6">Looking for the full methodology? <%= link_to "Read it here", methodology_path, class: "font-semibold" %>.</p>
+</section>

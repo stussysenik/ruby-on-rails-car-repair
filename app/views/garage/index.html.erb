@@ -1,0 +1,21 @@
+<header class="page-header">
+  <h1>Garage<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">The cars you've lived with — and the truth about keeping them alive. <span id="garage-count"><%= @count %></span> saved.</p>
+</header>
+
+<% if @cars.any? %>
+  <div class="feed">
+    <% @cars.each do |car| %>
+      <%= link_to car_path(car.id), style: "text-decoration:none;color:inherit;" do %>
+        <%= render "cars/card", car: car %>
+      <% end %>
+    <% end %>
+  </div>
+<% else %>
+  <div class="empty-state">
+    <div class="empty-state__icon">⌂</div>
+    <p>Your garage is empty.</p>
+    <p class="text-sm clr-tertiary">Hit ☆ on any listing to start tracking it.</p>
+    <%= link_to "Browse feed", cars_path, class: "btn btn--primary btn--sm mt-3" %>
+  </div>
+<% end %>

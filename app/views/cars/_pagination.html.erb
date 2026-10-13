@@ -1,0 +1,19 @@
+<nav class="pagination" aria-label="Pages">
+  <% if @page > 1 %>
+    <%= link_to "‹ Prev", cars_path(request.query_parameters.merge(page: @page - 1)) %>
+  <% end %>
+
+  <% (1..@total_pages).each do |p| %>
+    <% if p == @page %>
+      <span class="current"><%= p %></span>
+    <% elsif (p - @page).abs <= 2 || p == 1 || p == @total_pages %>
+      <%= link_to p, cars_path(request.query_parameters.merge(page: p)) %>
+    <% elsif (p - @page).abs == 3 %>
+      <span class="clr-tertiary">…</span>
+    <% end %>
+  <% end %>
+
+  <% if @page < @total_pages %>
+    <%= link_to "Next ›", cars_path(request.query_parameters.merge(page: @page + 1)) %>
+  <% end %>
+</nav>

@@ -1,0 +1,64 @@
+<header class="page-header">
+  <h1>Marketplace<span style="color:var(--accent)">.</span></h1>
+  <p class="page-header__lead">Hot deals ranked by deal score — price, longevity, and repair urgency combined. <%= @total %> listings.</p>
+</header>
+
+<div class="toolbar">
+  <%= form_with url: marketplace_path, method: :get, local: true do |f| %>
+    <input type="search" name="q" value="<%= @query %>" placeholder="Search…" style="min-width:180px;">
+    <select name="sort" onchange="this.form.submit()">
+      <% { "deal" => "Best deal", "price" => "Price", "longevity" => "Longevity", "distance" => "Distance" }.each do |k, label| %>
+        <option value="<%= k %>" <%= "selected" if @sort == k %>><%= label %></option>
+      <% end %>
+    </select>
+    <%= f.submit "Apply", class: "btn btn--sm btn--primary" %>
+  <% end %>
+
+  <div class="currency-toggle" style="margin-left:auto;">
+    <% %w[CZK EUR USD GBP].each do |c| %>
+      <%= link_to c, marketplace_path(request.query_parameters.merge(currency: c)),
+          class: "currency-opt #{@currency == c ? 'active' : ''}" %>
+    <% end %>
+  </div>
+</div>
+
+<% if @hot_deals.any? %>
+  <h2 class="analytics__section-title" style="margin-top:1.5rem;">Top deals</h2>
+  <div class="feed">
+    <% @hot_deals.each do |car| %>
+      <%= link_to car_path(car.id), style: "text-decoration:none;color:inherit;" do %>
+        <%= render "cars/card", car: car, currency: @currency %>
+      <% end %>
+    <% end %>
+  </div>
+<% end %>
+
+<h2 class="analytics__section-title" style="margin-top:2rem;">All listings</h2>
+<% if @cars.any? %>
+  <div class="feed">
+    <% @cars.each do |car| %>
+      <%= link_to car_path(car.id), style: "text-decoration:none;color:inherit;" do %>
+        <%= render "cars/card", car: car, currency: @currency %>
+      <% end %>
+    <% end %>
+  </div>
+  <%= render "cars/pagination" %>
+<% else %>
+  <div class="empty-state"><p>No listings match.</p></div>
+<% end %>
+
+<% if @shops.any? %>
+  <h2 class="analytics__section-title" style="margin-top:2.5rem;">Nearby shops</h2>
+  <div class="feed">
+    <% @shops.each do |shop| %>
+      <div class="surface">
+        <h3 style="margin-bottom:0.2rem;"><%= shop.name %></h3>
+        <span class="tag tag--neutral"><%= shop.shop_type %></span>
+        <p class="text-sm clr-secondary mt-2"><%= shop.address || shop.vicinity %></p>
+        <% if shop.rating %>
+          <p class="text-sm">★ <%= shop.rating %> (<%= shop.rating_count %>)</p>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+<% end %>
